@@ -1,9 +1,10 @@
-const HERO = "Eskanoor";
+const HEROES = ["Eskanoor", "Goko (God)"];
+let hero = HEROES[0];
 const MAX = 6;
 const slug = unitSlug;
 const byName = Object.fromEntries(units.map(unit => [unit[0], unit]));
 const bySlug = Object.fromEntries(units.map(unit => [slug(unit[0]).toLowerCase(), unit[0]]));
-const regularSlot = name => name !== HERO && name !== "Goko (God)" && name !== "Vegeto";
+const regularSlot = name => !HEROES.includes(name) && name !== "Vegeto";
 const pool = units.filter(([name]) => regularSlot(name)).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
 // Resolve links shared before the library consolidated evolution lines.
 Object.assign(bySlug, {
@@ -27,10 +28,11 @@ const dealsDamage = name => !NO_ATTACK.includes(name);
 const BURN_PARTNERS = ["Flame (Burning Fist)", "Akuzo VS Renkuro"];
 const CONTROL = {"Puci (Made in Heaven)": "สตันทุกครั้งที่โจมตี", "Beyond Heaven": "Time Stop สตัน และสโลว์", "Jootaru (The World)": "หยุดเวลา", "Jolin (Stone Fate)": "Bind และ Slow", "Ayzen (Perfect)": "สตันและ Slow"};
 const presets = [
- ["Kameki · Infinite (Bleed)",["Kameki (Insanity)","Juzo (Bloodlust)","Etou (One-Eyed)","Hidoh (Deathless Reaper)","Puci (Made in Heaven)","Speedcart"],"ทีม Infinite เน้น Bleed และการสะสม RC ให้ Kameki ทำดาเมจต่อบอส มี Eskanoor ในช่อง Hero ตามระบบเดิม · เริ่มด้วย Juzo หากเงินและศัตรูเวฟแรกเอื้อ แล้วเร่ง Speedcart เพื่อสร้างทุน · ลง Kameki เร็วเพื่อสะสม RC จากการโจมตี บอสให้ 5 RC ต่อ hit แทน 2 RC; กดแปลงได้ที่ 200 RC (+200% ดาเมจ) แต่ 300 RC ให้ +300% และ 1,300 RC ให้โบนัสสูงสุด +500% เลือกกดตามจังหวะเวฟ ไม่จำเป็นต้องรอเต็มเสมอ · วาง Kameki, Juzo, Etou ในวง Hidoh เพื่อรับบัฟ Bleed +100% ซึ่งไม่ซ้อนจาก Hidoh หลายตัว และให้ Etou อยู่ในวง Kameki เพื่อรับโบนัสจากเพื่อน Ghoul · ให้ Etou สะสม Concentrated Bleed จนครบ 100 ครั้งเพื่อปลด RC Overdose ที่ทำให้ศัตรูรับดาเมจ Bleed เพิ่ม 25% · ให้ Puci ครอบคลุมตัวทำดาเมจหลัก ใช้ Universal Reset พร้อม Complete Awakening ช่วงบอส HP สูง เพื่อเร่งโจมตีและยืดเวลาร่างแปลงของ Kameki · ถ้าอยากลองสลับ Juzo เป็น Arriva ให้ Arriva เก็บคิลศัตรูติด Bleed เพื่อสะสม Kakuhou 3 แต้มต่อคิล เมื่อครบ 200 ใช้ OWL ช่วยลง Bleed หรือ IXA เน้นบอสและทะลุเกราะ แต่ไม่ได้ยืนยันว่า Arriva นับเป็นเพื่อน Ghoul · ระวังศัตรูบินหรือด่านต้านสถานะควบคุม ควรตรวจว่าท่าโจมตีที่ใช้ตีโดนจริงก่อนลงทุน · ทีมนี้เป็นตัวอย่างจากกลไกสกิลและยังไม่ได้ทดสอบ Infinite จริง การซ้อนบัฟและค่าต่าง ๆ อาจเปลี่ยนในแพตช์ล่าสุด"],
- ["★ ทีมไปได้ทุกที่", ["Goju VS Sukuno", "Beyond Heaven", "Flame (Burning Fist)", "Puci (Made in Heaven)", "AI (Idol)", "Speedcart"], "จัดจากยูนิต S Tier ที่แต่ละตัวมีหน้าที่ไม่ซ้ำกัน · Goju ทำดาเมจวงกว้างและตีตัวบินได้ · Beyond Heaven ทำ True Damage ทะลุโล่และค่าต้านทาน พร้อม Time Stop ทั่วแมพ · Flame วางได้ตั้งแต่ ¥500 ช่วยเปิดเกมและได้บัฟ Burn จากทั้ง Goju (Cursed) และ Eskanoor · Puci สตันทุกครั้งที่โจมตีและเด่นตอนตีบอส · AI บัฟดาเมจและ HP ทั่วแมพ และลดค่าอัปเกรด · Speedcart เป็นตัวฟาร์มที่ใช้ได้ทุกโหมด · เลี่ยง Sun God เพราะ Toon World จะล้างสตันของ Puci และ Beyond Heaven · ประเมินจากความสามารถของยูนิต ยังไม่ได้ลองเล่นจริงทุกด่าน"],
- ["★ ทุกที่ (ฟาร์ม 2)", ["Goju VS Sukuno", "Beyond Heaven", "Flame (Burning Fist)", "AI (Idol)", "Speedcart", "Loid"], "ทีมไปได้ทุกที่แบบเน้นเงิน สำหรับด่านยากหรือด่านยาวที่ต้องรีบอัปตัวแพงอย่าง Goju · แลก Puci เป็น Loid ทำให้มีตัวฟาร์ม 2 ตัว ใส่ Check ทั้งคู่แล้วเงินตั้งต้นรวมกัน · Loid ทำเงินรวมได้มากกว่า Speedcart แต่อัปแพงกว่า · เสียสตันของ Puci แต่ยังมี Time Stop ของ Beyond Heaven ช่วยคุมศัตรู · Flame ยังช่วยเปิดเกมและได้บัฟ Burn จาก Goju (Cursed) กับ Eskanoor ครบ · ด่านสั้นหรือด่านง่าย ใช้ทีมไปได้ทุกที่แบบปกติจะคุมศัตรูได้ดีกว่า"],
- ["Flame · เวฟ Burn", ["Flame (Burning Fist)", "Akuzo VS Renkuro", "Goju VS Sukuno", "Useless Goddess", "Puci (Made in Heaven)", "Speedcart"], "เปิดด้วย Flame ราคา 500 Yen แล้วค่อยลง Speedcart ตามจังหวะเวฟ · วาง Flame ในวง Cursed ของ Goju และให้วงของ Flame ถึง Eskanoor หรือ Akuzo ที่ดาเมจสูงที่สุด · Goddess บัฟการโจมตีเวท ส่วน Puci ช่วยยื้อศัตรูที่สตันได้ให้อยู่ในวง Burn"],
+ ["Kameki · Infinite (Bleed)",["Kameki (Insanity)","Juzo (Bloodlust)","Etou (One-Eyed)","Hidoh (Deathless Reaper)","Beyond Heaven","Speedcart"],"ทีม Infinite สาย Bleed ไม่ใช้ Puci; แนะนำ Eskanoor เป็น Hero เสริมดาเมจเอง แต่ Rhitta บัฟเฉพาะ Burn/Black Burn ไม่ใช่ Bleed; Goko (God) เลือกได้เช่นกัน แต่บัฟหลักเน้น Light/DBZ · Beyond Heaven แทน Puci: Hybrid True Damage รับมือศัตรูบินและเกราะ ใช้โหมด Slow หรือ Stun ยื้อศัตรู และเก็บ Time Stop ทั่วแมพไว้ตอนเวฟเริ่มหลุด; ตรวจว่าบอสรับสถานะได้หรือไม่ · ลง Juzo หากรับเวฟแรกได้ แล้วเร่ง Speedcart ให้มีทุนอัปตัวหลัก · ลง Kameki เร็วเพื่อสะสม RC: 200 RC ได้ +200% Damage, 300 RC ได้ +300%, 1,300 RC ได้ +500% สูงสุด เลือกแปลงตอนบอสอยู่ในระยะ · วาง Kameki และ Juzo ในวง Hidoh เพื่อเพิ่ม Bleed +100% ไม่ซ้อนจาก Hidoh หลายตัว · วาง Etou ในวง Kameki เพื่อเสริมโบนัส Ghoul และสะสม Concentrated Bleed 100 ครั้งให้ปลด RC Overdose (ศัตรูรับ Bleed +25%); ยังไม่ยืนยันว่า Concentrated Bleed ได้บัฟ Hidoh โดยตรง · ไม่ใช้ Takizora เป็นตัวหลักเพราะ Cannibalistic Ghoul อาจขายเพื่อน Mythic/Secret และต้องลงทุนสะสม RC Cells · ทีมนี้เป็นข้อเสนอจากสกิล ไม่ใช่ผลทดลอง Infinite จริง"],
+ ["Kameki · Infinite (Jolin)",["Kameki (Insanity)","Juzo (Bloodlust)","Etou (One-Eyed)","Hidoh (Deathless Reaper)","Jolin (Stone Fate)","Speedcart"],"ทีม Infinite สาย Bleed ไม่ใช้ Puci; แนะนำ Eskanoor เป็น Hero เสริมดาเมจเอง แต่ Rhitta บัฟเฉพาะ Burn/Black Burn ไม่ใช่ Bleed; Goko (God) เลือกได้เช่นกัน แต่บัฟหลักเน้น Light/DBZ · หากไม่มี Beyond Heaven ใช้ Jolin ช่วย Bind/Slow และลดต้าน Physical ให้ Kameki/Juzo; ต้องตรวจความสามารถรับมือศัตรูบินในด่านก่อน เพราะทีมนี้ไม่รับประกัน anti-air ครบ · ลง Juzo หากรับเวฟแรกได้ แล้วเร่ง Speedcart ให้มีทุนอัปตัวหลัก · ลง Kameki เร็วเพื่อสะสม RC: 200 RC ได้ +200% Damage, 300 RC ได้ +300%, 1,300 RC ได้ +500% สูงสุด เลือกแปลงตอนบอสอยู่ในระยะ · วาง Kameki และ Juzo ในวง Hidoh เพื่อเพิ่ม Bleed +100% ไม่ซ้อนจาก Hidoh หลายตัว · วาง Etou ในวง Kameki เพื่อเสริมโบนัส Ghoul และสะสม Concentrated Bleed 100 ครั้งให้ปลด RC Overdose (ศัตรูรับ Bleed +25%); ยังไม่ยืนยันว่า Concentrated Bleed ได้บัฟ Hidoh โดยตรง · ไม่ใช้ Takizora เป็นตัวหลักเพราะ Cannibalistic Ghoul อาจขายเพื่อน Mythic/Secret และต้องลงทุนสะสม RC Cells · ทีมนี้เป็นข้อเสนอจากสกิล ไม่ใช่ผลทดลอง Infinite จริง"],
+ ["★ ทีมไปได้ทุกที่", ["Goju VS Sukuno", "Beyond Heaven", "Flame (Burning Fist)", "Puci (Made in Heaven)", "AI (Idol)", "Speedcart"], "จัดจากยูนิต S Tier ที่แต่ละตัวมีหน้าที่ไม่ซ้ำกัน · Goju ทำดาเมจวงกว้างและตีตัวบินได้ · Beyond Heaven ทำ True Damage ทะลุโล่และค่าต้านทาน พร้อม Time Stop ทั่วแมพ · Flame วางได้ตั้งแต่ ¥500 ช่วยเปิดเกมและได้บัฟ Burn จาก Goju (Cursed) และ Eskanoor หากเลือกเป็น Hero · Puci สตันทุกครั้งที่โจมตีและเด่นตอนตีบอส · AI บัฟดาเมจและ HP ทั่วแมพ และลดค่าอัปเกรด · Speedcart เป็นตัวฟาร์มที่ใช้ได้ทุกโหมด · เลี่ยง Sun God เพราะ Toon World จะล้างสตันของ Puci และ Beyond Heaven · ประเมินจากความสามารถของยูนิต ยังไม่ได้ลองเล่นจริงทุกด่าน"],
+ ["★ ทุกที่ (ฟาร์ม 2)", ["Goju VS Sukuno", "Beyond Heaven", "Flame (Burning Fist)", "AI (Idol)", "Speedcart", "Loid"], "ทีมไปได้ทุกที่แบบเน้นเงิน สำหรับด่านยากหรือด่านยาวที่ต้องรีบอัปตัวแพงอย่าง Goju · แลก Puci เป็น Loid ทำให้มีตัวฟาร์ม 2 ตัว ใส่ Check ทั้งคู่แล้วเงินตั้งต้นรวมกัน · Loid ทำเงินรวมได้มากกว่า Speedcart แต่อัปแพงกว่า · เสียสตันของ Puci แต่ยังมี Time Stop ของ Beyond Heaven ช่วยคุมศัตรู · Flame ยังช่วยเปิดเกมและได้บัฟ Burn จาก Goju (Cursed) และ Eskanoor หากเลือกเป็น Hero · ด่านสั้นหรือด่านง่าย ใช้ทีมไปได้ทุกที่แบบปกติจะคุมศัตรูได้ดีกว่า"],
+ ["Flame · เวฟ Burn", ["Flame (Burning Fist)", "Akuzo VS Renkuro", "Goju VS Sukuno", "Useless Goddess", "Puci (Made in Heaven)", "Speedcart"], "เปิดด้วย Flame ราคา 500 Yen แล้วค่อยลง Speedcart ตามจังหวะเวฟ · วาง Flame ในวง Cursed ของ Goju และให้วงของ Flame ถึง Eskanoor (ถ้าเลือก) หรือ Akuzo ที่ดาเมจสูงที่สุด · Goddess บัฟการโจมตีเวท ส่วน Puci ช่วยยื้อศัตรูที่สตันได้ให้อยู่ในวง Burn"],
  ["ทีม Magic", ["Einz (Sorcerer King)", "Goju VS Sukuno", "Barusu (From Zero)", "Useless Goddess", "AI (Idol)", "Speedcart"], "ใช้กับด่านยาวที่มีเวลาสร้างทุนลง Einz · เลือก Blessed ให้ Goju ลงดีบัฟเป้าหมายที่ Einz โจมตี และวางแคร์รีเวทในวง Goddess"],
  ["Mely + Bun · รับสตัน", ["Mely (Assault)", "Bun (Immortal)", "Undead Knight (King)", "Mr. Champion", "Jolin (Stone Fate)", "Speedcart"], "ใช้กับด่านที่ศัตรูพยายามสตันเพื่อน · ให้ Mely และ Bun อยู่ในวงของกันและกัน เปิด Full Counter แล้วให้ Bun เก็บ takedown จนครบ 100 Greed · จัดวง Mr. Champion ให้ถึงตัวโจมตี Physical ส่วน Bind ของ Jolin ช่วยให้ Undead Knight ได้เป้าหมายที่ติดสถานะ"],
  ["ทีมคุมบอส", ["Beyond Heaven", "Puci (Made in Heaven)", "Kyruto (Dual Wielder)", "Akuzo VS Renkuro", "AI (Idol)", "Loid"], "เหมาะกับบอสที่รับสถานะควบคุม วาง Kyruto ล่วงหน้าเพื่อสะสม XP เมื่อจบเวฟ · เก็บช่วงเร่งโจมตีไว้ตอนบอสอยู่ในระยะ ให้ Akuzo ลงดีบัฟ Physical และสลับจังหวะหยุดเวลากับสตัน"],
@@ -43,14 +45,15 @@ let team = [];
 let active = 0;
 
 function readHash() {
- const match = location.hash.match(/t=([^&]*)/);
- if (!match) return [];
- const names = decodeURIComponent(match[1]).split(",").map(part => bySlug[part.toLowerCase()]).filter(name => name && regularSlot(name));
+ const params = new URLSearchParams(location.hash.slice(1));
+ const selected = bySlug[(params.get("h") || "").toLowerCase()];
+ hero = HEROES.includes(selected) ? selected : HEROES[0];
+ const names = (params.get("t") || "").split(",").map(part => bySlug[part.toLowerCase()]).filter(name => name && regularSlot(name));
  return [...new Set(names)].slice(0, MAX);
 }
 
 function writeHash() {
- const hash = team.length ? "#t=" + team.map(slug).join(",") : "";
+ const hash = "#h=" + slug(hero) + (team.length ? "&t=" + team.map(slug).join(",") : "");
  try { history.replaceState(null, "", location.pathname + location.search + hash); } catch (error) {}
 }
 
@@ -68,10 +71,10 @@ function renderMember(name, hero = false) {
 
 function renderBoard() {
  const empties = Array.from({length: MAX - team.length}, (_, index) => `<div class="member empty">ช่องว่าง ${team.length + index + 1}</div>`).join("");
- document.querySelector("#board").innerHTML = renderMember(HERO, true) + team.map(name => renderMember(name)).join("") + empties;
+ document.querySelector("#board").innerHTML = renderMember(hero, true) + team.map(name => renderMember(name)).join("") + empties;
  document.querySelector("#team-count").textContent = `${team.length}/${MAX}`;
  const counts = {};
- [HERO, ...team].forEach(name => byName[name][5].forEach(tag => counts[tag] = (counts[tag] || 0) + 1));
+ [hero, ...team].forEach(name => byName[name][5].forEach(tag => counts[tag] = (counts[tag] || 0) + 1));
  document.querySelector("#mix").innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([tag, count]) => `<span class="type-tag" lang="en">${tag} ×${count}</span>`).join("");
 }
 
@@ -89,12 +92,18 @@ function list(names) {
 }
 
 function analyse() {
- const all = [HERO, ...team];
+ const all = [hero, ...team];
  const inTeam = name => team.includes(name);
  const checks = [];
  const add = (level, title, text) => checks.push({level, title, text});
 
- add("info", "Eskanoor อยู่ในทีมเสมอ", "ติด Burn เอง และเมื่ออัปเกรดถึง U5 สกิล Rhitta ให้เพื่อนสาย Burn ที่อยู่ใกล้ได้ดาเมจ DoT +50% และ Burn นานขึ้น 5 วินาที อัปเกรดด้วยการเก็บคิล จึงเด่นในด่านยาว");
+ if (hero === "Eskanoor") add("info", "Hero · Eskanoor", "ติด Burn เอง; Rhitta ที่ U5 เสริม DoT +50% และระยะเวลา Burn/Black Burn 5 วินาที ไม่ใช่บัฟ Bleed โดยตรง อัปเกรดด้วยการเก็บคิล");
+ else {
+  const light = team.filter(n => has(n, "Light") && dealsDamage(n));
+  add("info", "Hero · Goko (God)", "เด่นกับ Light และ DBZ; ที่ U14 Silver Dragon Finisher ช่วยลดต้าน Magic/Light ของศัตรูเป็น 0 และเพิ่ม Damage/Crit Damage ให้เพื่อน Light/DBZ อย่างละ 50% นาน 30 วินาที ตามคู่มือสาธารณะ");
+  if (light.length) add("ok", "เพื่อน Light ของ Goko", list(light));
+  else add("info", "ตรวจความเข้ากันกับ Goko", "ไม่พบตัวโจมตีที่มีแท็ก Light; บัฟเฉพาะ DBZ ต้องตรวจจากตัวละครจริง ไม่ควรนับบัฟ Light/DBZ ให้ทีม Bleed โดยอัตโนมัติ");
+ }
  if (!team.length) {
   add("info", "เริ่มจัดทีม", "เลือกตัวละครจากรายการด้านล่าง หรือกดทีมตัวอย่างด้านบนแล้วปรับต่อ");
   return checks;
@@ -110,9 +119,9 @@ function analyse() {
  else add("warn", "ไม่มียูนิตฟาร์ม", "เงินจะมาจากการเคลียร์เวฟอย่างเดียว ลองใส่ Speedcart (วางถูก) หรือ Loid (เงินรวมมากกว่าแต่อัปเกรดแพง)");
 
  const attackers = team.filter(name => byName[name][1] === 1);
- if (!attackers.length) add("warn", "ไม่มีตัวโจมตีหลัก", "ทีมพึ่งดาเมจจาก Eskanoor ตัวเดียว ลองเพิ่มตัวโจมตีอย่างน้อย 1–2 ตัว");
+ if (!attackers.length) add("warn", "ไม่มีตัวโจมตีหลัก", "ทีมพึ่งดาเมจจาก Hero ลองเพิ่มตัวโจมตีอย่างน้อย 1–2 ตัว");
  else if (attackers.length >= 5) add("info", `ตัวโจมตี ${attackers.length} ตัว`, "ดาเมจหนาแต่แทบไม่มีบัฟหรือเงิน ลองแลกตัวโจมตีหนึ่งตัวเป็นตัวฟาร์มหรือซัพพอร์ต");
- else add("ok", `ตัวโจมตี ${attackers.length} ตัว + Eskanoor`, list(attackers));
+ else add("ok", `ตัวโจมตี ${attackers.length} ตัว + ${hero}`, list(attackers));
 
  if (inTeam("Mr. Champion")) {
   const allies = all.filter(name => name !== "Mr. Champion" && name !== "Zen (Unbound)" && dealsDamage(name) && has(name, "Physical"));
@@ -127,14 +136,14 @@ function analyse() {
  if (inTeam("Goju VS Sukuno")) {
   const burn = team.filter(name => BURN_PARTNERS.includes(name));
   const magic = team.filter(name => name !== "Goju VS Sukuno" && dealsDamage(name) && has(name, "Magic"));
-  const path = burn.length ? `Cursed เพราะมีสาย Burn (${list(burn)}) และ Eskanoor` : magic.length ? `Blessed เพราะมีเพื่อนสาย Magic (${list(magic)})` : "Cursed เพื่อเสริม Burn ของ Eskanoor";
+  const path = burn.length ? `Cursed เพราะมีสาย Burn (${list(burn)})` : magic.length ? `Blessed เพราะมีเพื่อนสาย Magic (${list(magic)})` : hero === "Eskanoor" ? "Cursed เพื่อเสริม Burn ของ Eskanoor" : "เลือกตามตัวทำดาเมจและสถานะที่ใช้";
   add("info", "เลือกเส้นทาง Goju", `แนะนำ ${path} · Blessed ทำให้ศัตรูติดดีบัฟ Magic 30% ส่วน Cursed ให้เพื่อนในวงได้ดาเมจ Burn +100%`);
  }
 
  const burnPartners = team.filter(name => BURN_PARTNERS.includes(name));
- if (burnPartners.length) add("ok", "เข้าคู่กับ Rhitta ของ Eskanoor", `${list(burnPartners)} ติด Burn เหมือนกัน วางใกล้ Eskanoor เพื่อรับบัฟ DoT`);
- if (inTeam("Flame (Burning Fist)")) add("ok", "Flame ได้โบนัสจาก Blaze", "วางให้วง Flame ถึงยูนิต Blaze อื่นที่แรงที่สุด เช่น Eskanoor โบนัส 25% คิดจากยูนิตนั้นและแบ่งเท่ากันให้ Flame ทุกตัวที่คุณวาง ครั้งแรกที่ตีบอสแต่ละตัวจะย้าย Burn ได้สูงสุด 25 สแต็ก");
- if (inTeam("Akuzo VS Renkuro")) add("ok", "Akuzo ตีเป้าที่ติด Burn แรงขึ้น", "Disorder ทำดาเมจเพิ่มกับศัตรูที่กำลังติด Burn ซึ่ง Eskanoor ช่วยติดให้" + (inTeam("Flame (Burning Fist)") ? " ร่วมกับ Flame" : ""));
+ if (hero === "Eskanoor" && burnPartners.length) add("ok", "เข้าคู่กับ Rhitta ของ Eskanoor", `${list(burnPartners)} ติด Burn เหมือนกัน วางใกล้ Eskanoor เพื่อรับบัฟ DoT`);
+ if (inTeam("Flame (Burning Fist)")) add("ok", "Flame ได้โบนัสจาก Blaze", "วางให้วง Flame ถึงยูนิต Blaze อื่นที่แรงที่สุด เช่น Eskanoor (ถ้าเลือกเป็น Hero) โบนัส 25% คิดจากยูนิตนั้นและแบ่งเท่ากันให้ Flame ทุกตัวที่คุณวาง ครั้งแรกที่ตีบอสแต่ละตัวจะย้าย Burn ได้สูงสุด 25 สแต็ก");
+ if (inTeam("Akuzo VS Renkuro")) add("ok", "Akuzo ตีเป้าที่ติด Burn แรงขึ้น", "Disorder ทำดาเมจเพิ่มกับศัตรูที่กำลังติด Burn" + (hero === "Eskanoor" ? " ซึ่ง Eskanoor ช่วยติดให้" : "") + (inTeam("Flame (Burning Fist)") ? " ร่วมกับ Flame" : ""));
 
  if (inTeam("Mely (Assault)")) {
   add("info","เลือกโหมดของ Mely ตามศัตรู","Full Counter ใช้รับสตันที่ศัตรูพยายามใส่ยูนิตในวง Mely ส่วน Mandate นับศัตรูที่ตายในวง 150% ของ Range เปิดพร้อมกันไม่ได้ สลับโหมดมีคูลดาวน์ 5 วินาที");
@@ -156,11 +165,14 @@ function analyse() {
  }
  if (inTeam("Arriva (White Reaper)") && inTeam("Kameki (Insanity)")) add("ok", "Arriva · เก็บ Kakuhou จาก Bleed", "ให้ Arriva เก็บคิลศัตรูที่ติด Bleed จาก Kameki เพื่อได้ 3 Kakuhou ต่อคิลแทน 1 เมื่อครบ 200 เลือก OWL เพื่อช่วยทำ Bleed หรือ IXA สำหรับบอสและเกราะ; ยังไม่ยืนยันว่า Arriva นับเป็น Ghoul สำหรับบัฟ Kameki");
  if (inTeam("Hidoh (Deathless Reaper)")) {
-  const bleed = team.filter(name => ["Kameki (Insanity)", "Juzo (Bloodlust)", "Etou (One-Eyed)", "Puci (Made in Heaven)", "Toju (Sorcerer Killer)", "Gol D. (Pirate King)", "Kuropiko (Scarlet Chains)", "Chosu (Bloodbender)", "Powwa (Blood Queen)", "Spear (Vigorous Warrior)", "Berserk (BEAST OF RAGE)", "Dracula (Vampire King)", "Daume (Crimson Obi)"].includes(name));
+  const bleed = team.filter(name => ["Kameki (Insanity)", "Juzo (Bloodlust)", "Puci (Made in Heaven)", "Toju (Sorcerer Killer)", "Gol D. (Pirate King)", "Kuropiko (Scarlet Chains)", "Chosu (Bloodbender)", "Powwa (Blood Queen)", "Spear (Vigorous Warrior)", "Berserk (BEAST OF RAGE)", "Dracula (Vampire King)", "Daume (Crimson Obi)"].includes(name));
   if (bleed.length) add("ok", "Hidoh · บัฟ Bleed", "วาง "+list(bleed)+" ในระยะ Hidoh เพื่อรับโบนัส Bleed +100% ตามข้อมูลสกิล ไม่ซ้อนจาก Hidoh หลายตัว; ยังไม่ยืนยันการซ้อนกับดีบัฟ Etou ในแพตช์ปัจจุบัน");
   else add("info", "Hidoh · ตรวจเพื่อนสาย Bleed", "บัฟ Bloodlust ต้องการเพื่อนที่ทำ Bleed อยู่ในวง");
  }
  if (inTeam("Juzo (Bloodlust)") && inTeam("Kameki (Insanity)")) add("ok", "Juzo · สะสม Bleed ต่อเนื่อง", "วางให้ตีได้ต่อเนื่องเพื่อรักษาสแต็กลด SPA และใช้ Bleed ร่วมกับ Kameki; Juzo ไม่จำเป็นต้องนับเป็น Ghoul");
+ if (inTeam("Kameki (Insanity)") && inTeam("Beyond Heaven")) add("ok", "Beyond Heaven · คุมเวฟและตัวบิน", "ใช้โหมด Slow หรือ Stun และเก็บ Time Stop ทั่วแมพไว้สำหรับเวฟยาก; เป็น Hybrid True Damage ช่วยเติมช่องโจมตีตัวบิน ตรวจภูมิต้าน CC ของบอสก่อนใช้");
+ if (inTeam("Kameki (Insanity)") && inTeam("Jolin (Stone Fate)")) add("ok", "Jolin · ลดต้าน Physical", "Bind/Slow และลดต้าน Physical ช่วย Kameki และ Juzo; ตรวจการรับมือศัตรูบินแยกต่างหาก");
+ if (inTeam("Takizora (Fallen Owl)")) add("warn", "ระวัง Cannibalistic Ghoul", "สกิลจะขายเพื่อน Mythic/Secret ในวงด้านใน 30% อย่าวางใกล้ตัวหลักหากจะกดใช้");
  const crusader = team.filter(name => traitGuide[name][0] === "Crusader");
  if (crusader.length) add("info", "Trait Crusader วางได้จุดเดียว", `${list(crusader)} ถ้าได้ Crusader จะวางยูนิตนั้นได้ 1 จุด แลกกับดาเมจ +300%`);
 
@@ -194,6 +206,7 @@ function renderRoster() {
 }
 
 function render() {
+ document.querySelector("#hero-select").value = hero;
  writeHash();
  renderBoard();
  renderChecks();
@@ -222,6 +235,7 @@ document.querySelector("#presets").addEventListener("click", event => {
  const button = event.target.closest("[data-preset]");
  if (button) { team = [...presets[button.dataset.preset][1]]; render(); }
 });
+document.querySelector("#hero-select").addEventListener("change", event => { if (HEROES.includes(event.target.value)) { hero = event.target.value; render(); } });
 document.querySelector("#clear").onclick = () => { team = []; render(); };
 document.querySelector("#share").onclick = async () => {
  const status = document.querySelector("#share-status");
