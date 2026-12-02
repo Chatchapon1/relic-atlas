@@ -37,28 +37,47 @@ const nav=document.querySelector("nav"), query=document.querySelector("#query");
 roles.forEach((name,index)=>{
  const button=document.createElement("button");
  button.textContent=name;
- button.onclick=()=>{active=index;render()};
+ button.onclick=()=>{active=index;catalogPage=0;render()};
  nav.insertBefore(button,query);
 });
 const library = document.documentElement.dataset.guide === "library";
 const profile = document.querySelector("#profile");
 const tierFilter = document.querySelector("#tier-filter");
-tierFilter?.addEventListener("change", render);
+const PAGE_SIZE = 30;
+let catalogPage = 0;
+const tierMembership = name => clowdyTier.sections.filter(group => group.names.includes(name));
+tierFilter?.addEventListener("change", () => { active = 0; catalogPage = 0; render(); });
+const pageControls = document.querySelector("#catalog-pages");
+pageControls?.addEventListener("click", event => {
+ const control = event.target.closest("[data-page]");
+ if (!control) return;
+ catalogPage = Number(control.dataset.page);
+ render();
+ document.querySelector("#count").scrollIntoView({block:"start",behavior:"instant"});
+});
 
+function renderUnitTile(unit, rank = null) {
+ const [name, , , , , tags] = unit;
+ const form = name.match(/^(.*?) \((.+)\)$/);
+ return `<button class="unit-tile" data-unit="${name}" aria-label="${name}" aria-haspopup="dialog">
+  <span class="tile-art">${rank === null ? "" : `<span class="tier-rank">#${rank}</span>`}${unitPortrait(name)}</span>
+  <span class="tile-copy"><strong>${form ? form[1] : name}</strong>${form ? `<span class="form-name">${form[2]}</span>` : ""}</span>
+  <span class="tile-types">${tags.filter(tag=>tagIcons.has(tag)).map(tag=>`<img loading="lazy" decoding="async" width="17" height="17" src="assets/types/${tag}.jpg" alt="${tag}" title="${tag}">`).join("")}</span>
+ </button>`;
+}
 function renderLibrary(matches) {
  return roles.slice(1).map((role, index) => {
   const group = matches.filter(unit => unit[1] === index + 1);
   if (!group.length) return "";
-  const tiles = group.map(([name, , , , , tags]) => {
-   const image = portraitFile(name);
-   const form = name.match(/^(.*?) \((.+)\)$/);
-   return `<button class="unit-tile" data-unit="${name}" aria-label="${name}" aria-haspopup="dialog">
-    <span class="tile-art" ${image ? `style="--face:url('${image}')"` : ""}>${unitPortrait(name)}</span>
-    <span class="tile-copy"><strong>${form ? form[1] : name}</strong>${form ? `<span class="form-name">${form[2]}</span>` : ""}</span>
-    <span class="tile-types">${tags.filter(tag=>tagIcons.has(tag)).map(tag=>`<img src="assets/types/${tag}.jpg" alt="${tag}" title="${tag}">`).join("")}</span>
-   </button>`;
-  }).join("");
-  return `<div class="role-group role-${index+1}"><h2>${role} <small>${group.length}</small></h2><div class="tile-grid">${tiles}</div></div>`;
+  return `<div class="role-group role-${index+1}"><h2>${role} <small>${group.length}</small></h2><div class="tile-grid">${group.map(unit => renderUnitTile(unit)).join("")}</div></div>`;
+ }).join("");
+}
+function renderTier(matches, selected) {
+ const byName = new Map(matches.map(unit => [unit[0],unit]));
+ return clowdyTier.sections.filter(group => selected === "meta" || group.id === selected).map(group => {
+  const cards = group.names.map((name,index) => byName.has(name) ? renderUnitTile(byName.get(name),index+1) : "").filter(Boolean);
+  if (!cards.length) return "";
+  return `<div class="role-group tier-group tier-${group.id}"><h2>Meta · ${group.label} <small>${cards.length}/10</small></h2><div class="tile-grid">${cards.join("")}</div></div>`;
  }).join("");
 }
 
@@ -67,7 +86,7 @@ if (library) {
   const tile = event.target.closest(".unit-tile");
   if (!tile) return;
   const [name,role,regular,ultimate,note,tags] = units.find(unit => unit[0] === tile.dataset.unit);
-  document.querySelector("#profile-content").innerHTML = `<div class="unit">${unitPortrait(name)}<div><small>${roles[role]}</small><h2 id="profile-title">${name}</h2>${tags.map(renderTag).join(" ")}</div></div><div class="profile-body"><div class="gear-panel"><h3>Relics</h3>${renderSlot("RELIC",regular,stageCaptions[name])}${renderSlot("ULTIMATE",ultimate,stageCaptions[name])}<p>${note}</p></div><div class="trait-panel"><h3>Trait</h3>${renderTrait(name)}</div>${renderUnitDetails(name)}</div>`;
+  document.querySelector("#profile-content").innerHTML = `<div class="unit">${unitPortrait(name,"",true)}<div><small>${roles[role]}</small><h2 id="profile-title">${name}</h2>${tags.map(renderTag).join(" ")}${tierMembership(name).map(group=>`<span class="meta-tag">Meta · ${group.label}</span>`).join("")}</div></div><div class="profile-body"><div class="gear-panel"><h3>Relics</h3>${renderSlot("RELIC",regular,stageCaptions[name])}${renderSlot("ULTIMATE",ultimate,stageCaptions[name])}<p>${note}</p></div><div class="trait-panel"><h3>Trait</h3>${renderTrait(name)}</div>${renderUnitDetails(name)}</div>`;
   const details = profile.querySelector(".unit-details");
   if (details) details.open = true;
   profile.showModal();
@@ -81,10 +100,23 @@ if (library) {
 }
 function render(){
  nav.querySelectorAll("button").forEach((button,i)=>button.setAttribute("aria-pressed",String(i===active)));
- const matches=units.filter(([name,role,regular,ultimate,,tags])=>(!tierFilter?.value || unitProfiles[name].tier === tierFilter.value) && (!active || role===active) && (traitPage ? [name,traitGuide[name][0]] : [name,regular,ultimate,traitGuide[name][0],...tags]).join(" ").toLowerCase().includes(query.value.trim().toLowerCase()));
+ const matches=units.filter(([name,role,regular,ultimate,,tags])=>(!tierFilter?.value || tierMembership(name).some(group => tierFilter.value === "meta" || group.id === tierFilter.value)) && (!active || role===active) && (traitPage ? [name,traitGuide[name][0]] : [name,regular,ultimate,traitGuide[name][0],...tags]).join(" ").toLowerCase().includes(query.value.trim().toLowerCase()));
  document.querySelector("#count").textContent=matches.length ? matches.length+" ตัวละคร" : (traitPage ? "ไม่พบตัวละครหรือ Trait ที่ค้นหา" : "ไม่พบตัวละครหรือ Relic ที่ค้นหา");
  if (library) {
-  document.querySelector("#cards").innerHTML = renderLibrary(matches);
+  const selected = tierFilter?.value;
+  if (selected) {
+   document.querySelector("#cards").innerHTML = renderTier(matches, selected);
+   if (pageControls) pageControls.innerHTML = "";
+   const slots = clowdyTier.sections.filter(group=>selected==="meta"||group.id===selected).reduce((sum,group)=>sum+group.names.filter(name=>matches.some(unit=>unit[0]===name)).length,0);
+   document.querySelector("#count").textContent = slots+" ตำแหน่ง · "+matches.length+" ตัวละครไม่ซ้ำ";
+  } else {
+   const pageCount = Math.max(1,Math.ceil(matches.length/PAGE_SIZE));
+   catalogPage = Math.min(catalogPage,pageCount-1);
+   const offset = catalogPage*PAGE_SIZE;
+   document.querySelector("#cards").innerHTML = renderLibrary(matches.slice(offset,offset+PAGE_SIZE));
+   if (matches.length) document.querySelector("#count").textContent = `แสดง ${offset+1}–${Math.min(offset+PAGE_SIZE,matches.length)} จาก ${matches.length} ตัวละคร`;
+   if (pageControls) pageControls.innerHTML = pageCount > 1 ? `<button data-page="${catalogPage-1}" ${catalogPage===0?"disabled":""}>ก่อนหน้า</button><span>หน้า ${catalogPage+1} / ${pageCount}</span><button data-page="${catalogPage+1}" ${catalogPage===pageCount-1?"disabled":""}>ถัดไป</button>` : "";
+  }
   return;
  }
  document.querySelector("#cards").innerHTML=matches.map(([name,role,regular,ultimate,note,tags])=>{
@@ -92,6 +124,6 @@ function render(){
  return `<article><div class="unit">${unitPortrait(name)}<div><small>${roles[role]}</small><div class="unit-title"><h2>${name}</h2>${tags.map(renderTag).join("")}</div></div></div><div class="body">${body}${renderUnitDetails(name)}</div></article>`;
  }).join("");
 }
-query.addEventListener("input",render);
+query.addEventListener("input",()=>{catalogPage=0;render()});
 render();
 

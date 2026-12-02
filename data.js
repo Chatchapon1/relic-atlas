@@ -1,5 +1,6 @@
 const roles = ["ทั้งหมด","โจมตี","สนับสนุน","ฟาร์ม","รอยืนยันบทบาท"];
 const units = [
+ ["Vegeto",1,"รอยืนยัน","รอยืนยัน","ร่างฟิวชันระหว่างแมตช์จาก Goko และ Vejita ไม่ใช่ช่องยูนิตแยกในทีม",["Magic","Tide","Light"]],
  ["Arriva (White Reaper)",1,"รอยืนยัน","รอยืนยัน","รอตรวจสอบ Relic ที่เหมาะสมจากเกมเวอร์ชันปัจจุบัน",["Physical","Thunder","Magic","Blossom"]],
  ["Kameki (Insanity)",1,"รอยืนยัน","รอยืนยัน","รอตรวจสอบ Relic ที่เหมาะสมจากเกมเวอร์ชันปัจจุบัน",["Physical","Tide"]],
  ["Etou (One-Eyed)",1,"รอยืนยัน","รอยืนยัน","รอตรวจสอบ Relic ที่เหมาะสมจากเกมเวอร์ชันปัจจุบัน",["True"]],
@@ -187,7 +188,81 @@ function portraitFile(name) {
  return new Set(["X","Arriva (White Reaper)","Kameki (Insanity)","Etou (One-Eyed)","Juzo (Bloodlust)","Takizora (Fallen Owl)","Albaddy (Overseer)"]).has(name) ? null : "assets/" + unitSlug(name) + ".png";
 }
 
-function unitPortrait(name, className = "") {
- const file = portraitFile(name);
- return file ? `<img class="${className}" loading="lazy" src="${file}" alt="">` : '<span class="missing-portrait">รอภาพจากเกม</span>';
+function unitPortrait(name, className = "", eager = false) {
+ const original = portraitFile(name);
+ const file = original && !eager ? "assets/thumbs/" + unitSlug(name) + ".webp" : original;
+ return file ? `<img class="${className}" loading="${eager ? "eager" : "lazy"}" decoding="async" width="78" height="78" src="${file}" alt="">` : '<span class="missing-portrait">รอภาพจากเกม</span>';
 }
+
+// Community tier snapshot supplied by the player (2 Dec 2026); entries may appear in multiple groups.
+const clowdyTier = {
+  "title": "Clowdy Overall TL",
+  "author": "Clowdy",
+  "likes": 41035,
+  "sections": [
+    {
+      "id": "hybrid",
+      "label": "Hybrid / Hill",
+      "names": [
+        "Gilgamesh (The Golden King)",
+        "Einz (Sorcerer King)",
+        "Barusu (From Zero)",
+        "Goju VS Sukuno",
+        "Puci (Made in Heaven)",
+        "Vegeto",
+        "Beeros (God of Destruction)",
+        "Call (ULTRA PERFECT)",
+        "Dracula (Vampire King)",
+        "Flame (Burning Fist)"
+      ]
+    },
+    {
+      "id": "ground",
+      "label": "Ground",
+      "names": [
+        "Gol D. (Pirate King)",
+        "Itashi (Mangekyo)",
+        "Kameki (Insanity)",
+        "Arriva (White Reaper)",
+        "Juzo (Bloodlust)",
+        "Einz (Sorcerer King)",
+        "Sun Woo (System)",
+        "Mely (Assault)",
+        "Higuru (Judgement)",
+        "Toju (Sorcerer Killer)"
+      ]
+    },
+    {
+      "id": "buff",
+      "label": "Support (Buff)",
+      "names": [
+        "Mr. Champion",
+        "Useless Goddess",
+        "Goko (God)",
+        "Albaddy (Overseer)",
+        "Sun God VS Dragon",
+        "Falcon (Wings of Light)",
+        "Eskanoor",
+        "Zero (True Emperor)",
+        "Dracula (Vampire King)",
+        "Puci (Made in Heaven)"
+      ]
+    },
+    {
+      "id": "control",
+      "label": "Support (Crowd Control)",
+      "names": [
+        "Jolin (Stone Fate)",
+        "Albaddy (Overseer)",
+        "Lao (Heart)",
+        "Puci (Made in Heaven)",
+        "Jootaru (The World)",
+        "Ayzen (Perfect)",
+        "Beyond Heaven",
+        "Goju VS Sukuno",
+        "Gol D. (Pirate King)",
+        "Itashi (Mangekyo)"
+      ]
+    }
+  ]
+};

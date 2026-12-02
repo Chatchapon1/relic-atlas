@@ -74,7 +74,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13px}summary{
 .unit-tile{display:flex;flex-direction:column;position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:14px;padding:0;background:var(--surface);color:#f7f4ee;transition:transform .16s,border-color .16s}
 .unit-tile:hover,.unit-tile:focus-visible{border-color:var(--accent);transform:translateY(-3px)}
 .tile-art{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100px;overflow:hidden;background:#262733;border-bottom:1px solid var(--line)}
-.tile-art:before{content:"";position:absolute;inset:-24px;z-index:-1;background:linear-gradient(0deg,#19192391,#17192365),var(--face) center/cover;filter:blur(14px)}
+.tile-art:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#494152,#22242f 76%)}
 .tile-art img{width:78px;height:78px;object-fit:contain;border-radius:8px;filter:drop-shadow(0 4px 5px #0007)}
 .tile-copy{padding:12px 12px 5px;display:grid;gap:2px}.tile-copy strong{font-size:16px;line-height:1.25}.form-name{color:#b9beca;font-size:12px;line-height:1.4}
 .tile-types{display:flex;gap:4px;padding:5px 12px 12px;margin-top:auto}.tile-types img{width:17px;height:17px;border-radius:4px}
@@ -91,3 +91,6 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13px}summary{
 .base-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px}.base-stats div{background:#232834;border-radius:6px;padding:8px}.unit-details .base-stats dt{font-size:12px}.unit-details .base-stats dd{font-size:16px;margin:0}.unit-details table{width:100%;font-variant-numeric:tabular-nums}.unit-details th,.unit-details td{text-align:right;padding:4px}.unit-details .tier-source{color:var(--gold)}
 
 .tier-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:14px}.tier-filter select{font:inherit;color:inherit;background:var(--surface);padding:7px;border:1px solid var(--line);border-radius:7px}
+
+/* Clowdy tier sections and bounded catalog pages */
+.tier-credit{margin:8px 0 0;font-size:12px;color:var(--muted)}.tier-group{--accent:#ec999c}.tier-ground{--accent:#ecae86}.tier-buff{--accent:#f1cc80}.tier-control{--accent:#91b7f3}.tier-rank{position:absolute;top:7px;left:7px;z-index:1;background:#171923dc;color:var(--accent);font-weight:700;font-size:12px;padding:2px 6px;border-radius:5px}.meta-tag{display:inline-block;padding:2px 6px;margin:4px 3px 0 0;border:1px solid #826640;border-radius:5px;color:var(--gold);font-size:12px}.catalog-pages{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0}.catalog-pages:empty{display:none}.catalog-pages button:disabled{opacity:.4;cursor:default}.tile-art img{filter:none}.missing-portrait{font-size:12px;color:var(--muted);padding:8px;text-align:center}
