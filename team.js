@@ -1,13 +1,21 @@
 const HERO = "Eskanoor";
 const MAX = 6;
-const slug = name => name.replace(/[().]/g, "").replaceAll(" ", "-");
+const slug = unitSlug;
 const byName = Object.fromEntries(units.map(unit => [unit[0], unit]));
 const bySlug = Object.fromEntries(units.map(unit => [slug(unit[0]).toLowerCase(), unit[0]]));
-const pool = units.filter(([name]) => name !== HERO).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
+const regularSlot = name => name !== HERO && name !== "Goko (God)";
+const pool = units.filter(([name]) => regularSlot(name)).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
 // Resolve links shared before the library consolidated evolution lines.
 Object.assign(bySlug, {
  "einz": "Einz (Sorcerer King)",
+ "goju-supreme": "Goju VS Sukuno",
  "goju-limitless": "Goju VS Sukuno",
+ "toju-mercenary": "Toju (Sorcerer Killer)",
+ "ichi-dusk": "Ichi (Masked Vizard)",
+ "goko-perfected-super-iii": "Goko (Perfected Ultimate)",
+ "ayzen-fusion": "Ayzen (Perfect)",
+ "berserk-slayer": "Berserk (BEAST OF RAGE)",
+ "falcon-sacrifice": "Falcon (Wings of Light)",
  "lao": "Lao (Heart)",
  "puci-moon": "Puci (Made in Heaven)"
 });
@@ -36,7 +44,7 @@ let active = 0;
 function readHash() {
  const match = location.hash.match(/t=([^&]*)/);
  if (!match) return [];
- const names = decodeURIComponent(match[1]).split(",").map(part => bySlug[part.toLowerCase()]).filter(name => name && name !== HERO);
+ const names = decodeURIComponent(match[1]).split(",").map(part => bySlug[part.toLowerCase()]).filter(name => name && regularSlot(name));
  return [...new Set(names)].slice(0, MAX);
 }
 
@@ -54,7 +62,7 @@ function renderMember(name, hero = false) {
  const [, role, regular, ultimate, , tags] = byName[name];
  const [trait] = traitGuide[name];
  const remove = hero ? "" : `<button type="button" class="remove" data-remove="${name}" aria-label="เอา ${name} ออกจากทีม">×</button>`;
- return `<div class="member${hero ? " is-hero" : ""}"><img class="face" src="assets/${slug(name)}.png" alt=""><div class="member-info"><small>${hero ? '<span class="badge-hero">HERO</span> ช่องพิเศษ' : roles[role]}</small><strong>${name}</strong><span class="member-tags" lang="en">${tags.join(" · ")}</span><span class="rec">Relic ${shortPick(regular)} · Ult ${shortPick(ultimate)} · Trait ${trait}</span></div>${remove}</div>`;
+ return `<div class="member${hero ? " is-hero" : ""}">${unitPortrait(name, "face")}<div class="member-info"><small>${hero ? '<span class="badge-hero">HERO</span> ช่องพิเศษ' : roles[role]}</small><strong>${name}</strong><span class="member-tags" lang="en">${tags.join(" · ")}</span><span class="rec">Relic ${shortPick(regular)} · Ult ${shortPick(ultimate)} · Trait ${trait}</span></div>${remove}</div>`;
 }
 
 function renderBoard() {
@@ -91,9 +99,10 @@ function analyse() {
   return checks;
  }
 
- const farms = team.filter(name => FARM.includes(name));
+ const farms = team.filter(name => has(name, "Farm"));
  if (farms.length === 1 && farms[0] === "Speedcart") add("ok", "ตัวฟาร์ม 1 ช่อง", "Speedcart ช่องเดียววางได้หลายจุด วางถูกและอัปเต็มได้ไว ส่วนใหญ่จึงพอ แต่ได้เงินตั้งต้นจาก Check ชิ้นเดียว ถ้าด่านยากหรือต้องรีบอัปตัวแพง ลองเพิ่ม Loid");
- else if (farms.length === 1) add("ok", "ตัวฟาร์ม 1 ช่อง", "Loid ทำเงินรวมได้มาก แต่อัปแพงและขายไม่ได้ ถ้าเงินช่วงต้นตึง ลองเพิ่ม Speedcart ที่วางถูกกว่า");
+ else if (farms.length === 1 && farms[0] === "Loid") add("ok", "ตัวฟาร์ม 1 ช่อง", "Loid ทำเงินรวมได้มาก แต่อัปแพงและขายไม่ได้ ถ้าเงินช่วงต้นตึง ลองเพิ่ม Speedcart ที่วางถูกกว่า");
+ else if (farms.includes("Navi (Cat Burglar)")) add("ok", `ตัวฟาร์ม ${farms.length} ตัว`, `${list(farms)} · Navi ช่วยหา Yen และโจมตีด้วย Electrified`);
  else if (farms.length) add("ok", `ตัวฟาร์ม ${farms.length} ตัว`, `${list(farms)} ใส่ Check ทุกตัว เงินตั้งต้นจากยูนิตฟาร์มรวมกันได้`);
  else if (inTeam("Falcon (Wings of Light)")) add("info","รายได้จาก Falcon","ร่าง Wings of Light สร้าง 5,000 Yen ต่อเวฟ ควรวางแผนเงินช่วงก่อนเข้าร่างแสงด้วย");
  else if (inTeam("AI (Idol)")) add("info", "ไม่มียูนิตฟาร์ม", "AI (Idol) ช่วยลดค่าอัปเกรด แต่ไม่ได้สร้างเงินเพิ่ม ถ้าด่านยาวลองใส่ Speedcart หรือ Loid");
@@ -167,7 +176,7 @@ function renderRoster() {
  const shown = pool.filter(([name, role]) => (!active || role === active) && name.toLowerCase().includes(text));
  document.querySelector("#roster").innerHTML = shown.length ? shown.map(([name, role]) => {
   const picked = team.includes(name);
-  return `<button type="button" class="tile" data-pick="${name}" aria-pressed="${picked}"${full && !picked ? ` disabled title="ทีมเต็ม ${MAX} ตัวแล้ว"` : ""}><img src="assets/${slug(name)}.png" alt=""><span>${name}</span><small>${picked ? "✓ อยู่ในทีม" : roles[role]}</small></button>`;
+  return `<button type="button" class="tile" data-pick="${name}" aria-pressed="${picked}"${full && !picked ? ` disabled title="ทีมเต็ม ${MAX} ตัวแล้ว"` : ""}>${unitPortrait(name)}<span>${name}</span><small>${picked ? "✓ อยู่ในทีม" : roles[role]}</small></button>`;
  }).join("") : `<p class="empty-note">ไม่พบตัวละครที่ค้นหา</p>`;
 }
 
