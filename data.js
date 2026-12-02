@@ -185,12 +185,13 @@ function unitSlug(name) {
 
 
 function portraitFile(name) {
- return new Set(["X","Arriva (White Reaper)","Kameki (Insanity)","Etou (One-Eyed)","Juzo (Bloodlust)","Takizora (Fallen Owl)","Albaddy (Overseer)"]).has(name) ? null : "assets/" + unitSlug(name) + ".png";
+ if (["Arriva (White Reaper)","Kameki (Insanity)","Etou (One-Eyed)","Juzo (Bloodlust)"].includes(name)) return "assets/thumbs/" + unitSlug(name) + ".svg";
+ return new Set(["X","Takizora (Fallen Owl)","Albaddy (Overseer)"]).has(name) ? null : "assets/" + unitSlug(name) + ".png";
 }
 
 function unitPortrait(name, className = "", eager = false) {
  const original = portraitFile(name);
- const file = original && !eager ? "assets/thumbs/" + unitSlug(name) + ".webp" : original;
+ const file = original && !eager && original.endsWith(".png") ? "assets/thumbs/" + unitSlug(name) + ".webp" : original;
  return file ? `<img class="${className}" loading="${eager ? "eager" : "lazy"}" decoding="async" width="78" height="78" src="${file}" alt="">` : '<span class="missing-portrait">รอภาพจากเกม</span>';
 }
 
