@@ -185,8 +185,8 @@ function unitSlug(name) {
 
 
 function portraitFile(name) {
- if (["Arriva (White Reaper)","Kameki (Insanity)","Etou (One-Eyed)","Juzo (Bloodlust)"].includes(name)) return "assets/thumbs/" + unitSlug(name) + ".svg";
- return new Set(["X","Takizora (Fallen Owl)","Albaddy (Overseer)"]).has(name) ? null : "assets/" + unitSlug(name) + ".png";
+ if (["Arriva (White Reaper)","Kameki (Insanity)","Etou (One-Eyed)","Juzo (Bloodlust)","Takizora (Fallen Owl)","Albaddy (Overseer)"].includes(name)) return "assets/thumbs/" + unitSlug(name) + ".svg";
+ return new Set(["X"]).has(name) ? null : "assets/" + unitSlug(name) + ".png";
 }
 
 function unitPortrait(name, className = "", eager = false) {
