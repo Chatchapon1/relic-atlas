@@ -27,6 +27,7 @@ const dealsDamage = name => !NO_ATTACK.includes(name);
 const BURN_PARTNERS = ["Flame (Burning Fist)", "Akuzo VS Renkuro"];
 const CONTROL = {"Puci (Made in Heaven)": "สตันทุกครั้งที่โจมตี", "Beyond Heaven": "Time Stop สตัน และสโลว์", "Jootaru (The World)": "หยุดเวลา", "Jolin (Stone Fate)": "Bind และ Slow", "Ayzen (Perfect)": "สตันและ Slow"};
 const presets = [
+ ["Kameki · Infinite (Bleed)",["Kameki (Insanity)","Juzo (Bloodlust)","Etou (One-Eyed)","Hidoh (Deathless Reaper)","Puci (Made in Heaven)","Speedcart"],"ทีม Infinite เน้น Bleed และการสะสม RC ให้ Kameki ทำดาเมจต่อบอส มี Eskanoor ในช่อง Hero ตามระบบเดิม · เริ่มด้วย Juzo หากเงินและศัตรูเวฟแรกเอื้อ แล้วเร่ง Speedcart เพื่อสร้างทุน · ลง Kameki เร็วเพื่อสะสม RC จากการโจมตี บอสให้ RC มากกว่าศัตรูทั่วไป · วาง Kameki, Juzo, Etou ในวง Hidoh เพื่อรับบัฟ Bleed +100% ซึ่งไม่ซ้อนจาก Hidoh หลายตัว และให้ Etou อยู่ในวง Kameki เพื่อรับโบนัสจากเพื่อน Ghoul · ให้ Etou สะสม Concentrated Bleed จนครบ 100 ครั้งเพื่อปลด RC Overdose ที่ทำให้ศัตรูรับดาเมจ Bleed เพิ่ม 25% · ให้ Puci ครอบคลุมตัวทำดาเมจหลัก ใช้ Universal Reset พร้อม Complete Awakening ช่วงบอส HP สูง เพื่อเร่งโจมตีและยืดเวลาร่างแปลงของ Kameki · ระวังศัตรูบินหรือด่านต้านสถานะควบคุม ควรตรวจว่าท่าโจมตีที่ใช้ตีโดนจริงก่อนลงทุน · ทีมนี้เป็นตัวอย่างจากกลไกสกิลและยังไม่ได้ทดสอบ Infinite จริง การซ้อนบัฟและค่าต่าง ๆ อาจเปลี่ยนในแพตช์ล่าสุด"],
  ["★ ทีมไปได้ทุกที่", ["Goju VS Sukuno", "Beyond Heaven", "Flame (Burning Fist)", "Puci (Made in Heaven)", "AI (Idol)", "Speedcart"], "จัดจากยูนิต S Tier ที่แต่ละตัวมีหน้าที่ไม่ซ้ำกัน · Goju ทำดาเมจวงกว้างและตีตัวบินได้ · Beyond Heaven ทำ True Damage ทะลุโล่และค่าต้านทาน พร้อม Time Stop ทั่วแมพ · Flame วางได้ตั้งแต่ ¥500 ช่วยเปิดเกมและได้บัฟ Burn จากทั้ง Goju (Cursed) และ Eskanoor · Puci สตันทุกครั้งที่โจมตีและเด่นตอนตีบอส · AI บัฟดาเมจและ HP ทั่วแมพ และลดค่าอัปเกรด · Speedcart เป็นตัวฟาร์มที่ใช้ได้ทุกโหมด · เลี่ยง Sun God เพราะ Toon World จะล้างสตันของ Puci และ Beyond Heaven · ประเมินจากความสามารถของยูนิต ยังไม่ได้ลองเล่นจริงทุกด่าน"],
  ["★ ทุกที่ (ฟาร์ม 2)", ["Goju VS Sukuno", "Beyond Heaven", "Flame (Burning Fist)", "AI (Idol)", "Speedcart", "Loid"], "ทีมไปได้ทุกที่แบบเน้นเงิน สำหรับด่านยากหรือด่านยาวที่ต้องรีบอัปตัวแพงอย่าง Goju · แลก Puci เป็น Loid ทำให้มีตัวฟาร์ม 2 ตัว ใส่ Check ทั้งคู่แล้วเงินตั้งต้นรวมกัน · Loid ทำเงินรวมได้มากกว่า Speedcart แต่อัปแพงกว่า · เสียสตันของ Puci แต่ยังมี Time Stop ของ Beyond Heaven ช่วยคุมศัตรู · Flame ยังช่วยเปิดเกมและได้บัฟ Burn จาก Goju (Cursed) กับ Eskanoor ครบ · ด่านสั้นหรือด่านง่าย ใช้ทีมไปได้ทุกที่แบบปกติจะคุมศัตรูได้ดีกว่า"],
  ["Flame · เวฟ Burn", ["Flame (Burning Fist)", "Akuzo VS Renkuro", "Goju VS Sukuno", "Useless Goddess", "Puci (Made in Heaven)", "Speedcart"], "เปิดด้วย Flame ราคา 500 Yen แล้วค่อยลง Speedcart ตามจังหวะเวฟ · วาง Flame ในวง Cursed ของ Goju และให้วงของ Flame ถึง Eskanoor หรือ Akuzo ที่ดาเมจสูงที่สุด · Goddess บัฟการโจมตีเวท ส่วน Puci ช่วยยื้อศัตรูที่สตันได้ให้อยู่ในวง Burn"],
@@ -148,6 +149,17 @@ function analyse() {
  const range = team.filter(name => ["Mastermind", "Barusu (From Zero)"].includes(name));
  if (range.length) add("info", "ตัวเพิ่มระยะ", `${list(range)} เพิ่มระยะให้เพื่อนในวง วางตัวโจมตีที่ระยะสั้นไว้ใกล้ๆ`);
 
+ if (inTeam("Kameki (Insanity)")) {
+  add("info", "Kameki · สะสม RC", "ลงเร็วเพื่อสะสม RC และเลือกแปลงร่างตอนบอสอยู่ในระยะ การตีบอสช่วยต่อเวลาร่างแปลง");
+  if (inTeam("Etou (One-Eyed)")) add("ok", "Kameki + Etou", "วาง Etou ในวง Kameki เพื่อรับโบนัส Bleed จากเพื่อน Ghoul และให้ Etou สะสม Concentrated Bleed 100 ครั้งเพื่อปลด RC Overdose");
+  if (inTeam("Puci (Made in Heaven)")) add("ok", "จังหวะ Complete Awakening + Universal Reset", "วาง Kameki ในวง Puci และประสานสกิลเร่งโจมตีช่วงบอส ไม่ควรเปิดทิ้งก่อนบอสเข้าระยะ");
+ }
+ if (inTeam("Hidoh (Deathless Reaper)")) {
+  const bleed = team.filter(name => ["Kameki (Insanity)", "Juzo (Bloodlust)", "Etou (One-Eyed)", "Puci (Made in Heaven)", "Toju (Sorcerer Killer)", "Gol D. (Pirate King)", "Kuropiko (Scarlet Chains)", "Chosu (Bloodbender)", "Powwa (Blood Queen)", "Spear (Vigorous Warrior)", "Berserk (BEAST OF RAGE)", "Dracula (Vampire King)", "Daume (Crimson Obi)"].includes(name));
+  if (bleed.length) add("ok", "Hidoh · บัฟ Bleed", "วาง "+list(bleed)+" ในระยะ Hidoh เพื่อรับโบนัส Bleed +100% ตามข้อมูลสกิล ไม่ซ้อนจาก Hidoh หลายตัว; ยังไม่ยืนยันการซ้อนกับดีบัฟ Etou ในแพตช์ปัจจุบัน");
+  else add("info", "Hidoh · ตรวจเพื่อนสาย Bleed", "บัฟ Bloodlust ต้องการเพื่อนที่ทำ Bleed อยู่ในวง");
+ }
+ if (inTeam("Juzo (Bloodlust)") && inTeam("Kameki (Insanity)")) add("ok", "Juzo · สะสม Bleed ต่อเนื่อง", "วางให้ตีได้ต่อเนื่องเพื่อรักษาสแต็กลด SPA และใช้ Bleed ร่วมกับ Kameki; Juzo ไม่จำเป็นต้องนับเป็น Ghoul");
  const crusader = team.filter(name => traitGuide[name][0] === "Crusader");
  if (crusader.length) add("info", "Trait Crusader วางได้จุดเดียว", `${list(crusader)} ถ้าได้ Crusader จะวางยูนิตนั้นได้ 1 จุด แลกกับดาเมจ +300%`);
 
