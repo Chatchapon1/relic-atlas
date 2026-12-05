@@ -1,3 +1,13 @@
+function buildEvidence(name, note) {
+ const partial = ["Kensu","Space Drifter"].includes(name);
+ const unknown = name === "X";
+ const fusion = name === "Vegeto";
+ const skillBased = /Arriva \(White Reaper\)|Kameki \(Insanity\)|Etou \(One-Eyed\)|Juzo \(Bloodlust\)|Takizora \(Fallen Owl\)|Albaddy \(Overseer\)|Gol D\. \(Pirate King\)/.test(name);
+ const generic = /Greatsword เพิ่มดาเมจ|Staff เสริมดาเมจ|Sword เพิ่มดาเมจทั่วไป|ใช้ Slingshot เมื่อวงเดิม/.test(note);
+ const status = unknown ? "ข้อมูลไม่พอ — ยังไม่ควรลงทุน" : fusion ? "ร่างฟิวชัน — ไม่ใช่ช่องอุปกรณ์แยก" : partial ? "เบื้องต้นจากประเภท Damage; ไม่ทราบ Passive" : skillBased ? "วิเคราะห์จากสกิลและแท็กในเกม; ยังไม่ใช่ผลทดสอบเปรียบเทียบ" : generic ? "ชุดมาตรฐานตาม Damage/บทบาท; ยังไม่ยืนยัน Best-in-slot รายตัว" : "คำแนะนำตามบทบาทและข้อมูลที่มี; ยังไม่ใช่ผลทดสอบเปรียบเทียบ";
+ return `<p><small>${status} · <a href="https://bloxodes.com/wiki/anime-crusaders-x/relics" target="_blank" rel="noopener noreferrer">ข้อมูล Relic</a> · <a href="https://bloxodes.com/wiki/anime-crusaders-x/traits" target="_blank" rel="noopener noreferrer">ข้อมูล Trait</a></small></p>`;
+}
+
 function renderSlot(label, selection, captions = {}) {
  const picks = [selection].flat();
  if (selection === "เว้นช่องได้" || selection === "รอยืนยัน") {
@@ -86,7 +96,7 @@ if (library) {
   const tile = event.target.closest(".unit-tile");
   if (!tile) return;
   const [name,role,regular,ultimate,note,tags] = units.find(unit => unit[0] === tile.dataset.unit);
-  document.querySelector("#profile-content").innerHTML = `<div class="unit">${unitPortrait(name,"",true)}<div><small>${roles[role]}</small><h2 id="profile-title">${name}</h2>${tags.map(renderTag).join(" ")}${tierMembership(name).map(group=>`<span class="meta-tag">Meta · ${group.label}</span>`).join("")}</div></div><div class="profile-body"><div class="gear-panel"><h3>Relics</h3>${renderSlot("RELIC",regular,stageCaptions[name])}${renderSlot("ULTIMATE",ultimate,stageCaptions[name])}<p>${note}</p></div><div class="trait-panel"><h3>Trait</h3>${renderTrait(name)}</div>${renderUnitDetails(name)}</div>`;
+  document.querySelector("#profile-content").innerHTML = `<div class="unit">${unitPortrait(name,"",true)}<div><small>${roles[role]}</small><h2 id="profile-title">${name}</h2>${tags.map(renderTag).join(" ")}${tierMembership(name).map(group=>`<span class="meta-tag">Meta · ${group.label}</span>`).join("")}</div></div><div class="profile-body"><div class="gear-panel"><h3>Relics</h3>${renderSlot("RELIC",regular,stageCaptions[name])}${renderSlot("ULTIMATE",ultimate,stageCaptions[name])}<p>${note}</p>${buildEvidence(name,note)}</div><div class="trait-panel"><h3>Trait</h3>${renderTrait(name)}</div>${renderUnitDetails(name)}</div>`;
   const details = profile.querySelector(".unit-details");
   if (details) details.open = true;
   profile.showModal();
@@ -120,7 +130,7 @@ function render(){
   return;
  }
  document.querySelector("#cards").innerHTML=matches.map(([name,role,regular,ultimate,note,tags])=>{
- const body = traitPage ? renderTrait(name) : `${renderSlot("RELIC",regular,stageCaptions[name])}${renderSlot("ULTIMATE",ultimate,stageCaptions[name])}<p>${note}</p>`;
+ const body = traitPage ? renderTrait(name) : `${renderSlot("RELIC",regular,stageCaptions[name])}${renderSlot("ULTIMATE",ultimate,stageCaptions[name])}<p>${note}</p>${buildEvidence(name,note)}`;
  return `<article><div class="unit">${unitPortrait(name)}<div><small>${roles[role]}</small><div class="unit-title"><h2>${name}</h2>${tags.map(renderTag).join("")}</div></div></div><div class="body">${body}${renderUnitDetails(name)}</div></article>`;
  }).join("");
 }
